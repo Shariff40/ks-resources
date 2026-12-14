@@ -8,17 +8,15 @@ metadata:
     tier: frontend
     team: roboshop-frontend
   annotations:
-    jenkins_url: "https://jenkins.joindevops.com/jon.roboshop/frontend"
+    jenkins_url: "https://jenkins.joindevops.com/job/roboshop/frontend"
 spec:
-  containers: 
+  containers:
   - name: nginx
-    image: nginx:1.26 
+    image: nginx:1.26
     resources:
-      requets:
+      requests:
         cpu: "50m"
-        memory: "64Mi" 
-      limist: 
+        memory: "64Mi"
+      limits:
         cpu: "50m"
-        memory: "64Mi" 
-    
-  
+        memory: "64Mi"
