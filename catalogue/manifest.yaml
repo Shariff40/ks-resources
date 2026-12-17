@@ -33,6 +33,33 @@ spec:
       containers:
       - name: catalogue
         image: shariff40/catalogue:1.0.0
+        ports:
+        - name: livesness-port
+          containerPort: 8080
+        startupProbe:
+          httpGet:
+          path: /health
+          port: livesness-port
+          failureThreshold: 30
+          periodSeconds: 10
+        
+        livenessProbe:
+          httpGet:
+          path: /health
+          port: liveness-port
+          periodSeconds: 10 
+          failureThreshold: 1
+
+        readinessProbe:
+          httpGet:
+          path: /health
+          port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          failureThreshold: 3
+
+
+
         envFrom:
         - configMapRef:
            name: catalogue

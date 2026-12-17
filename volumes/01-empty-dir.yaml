@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  namespace: roboshop
+spec: 
+  containers: 
+  - name: nginx
+    image: nginx:1.26
+    ports:
+    - containerPort: 80 
+    volumeMounts:
+      mountPath: /var/log/nginx
+      name: cache-volume
+  - name: almalinux
+    image: almalinux:9
+    command: ["sleep", "10000"] 
+    volumeMounts:
+      mountPath: /mnt/nginx-logs
+      name: cache-volume
+
+  volumes:
+  - name: nginx-logs
+    emptyDir:
+      sizeLimit: 100Mi
